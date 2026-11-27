@@ -1,0 +1,44 @@
+SUMMARY EvoLAR-X [(np.float64(4.838), np.float64(4.796), np.float64(4.926), np.float64(3.243), np.float64(2.311)), (np.float64(7.958), np.float64(7.899), np.float64(8.005), np.float64(5.633), np.float64(3.945))]
+SUMMARY ARX-RLS [(np.float64(5.14), np.float64(5.086), np.float64(5.218), np.float64(3.353), np.float64(2.399)), (np.float64(8.069), np.float64(8.02), np.float64(8.099), np.float64(5.653), np.float64(3.958))]
+SUMMARY Batch ARX [(np.float64(5.142), np.float64(5.089), np.float64(5.221), np.float64(3.357), np.float64(2.402)), (np.float64(8.065), np.float64(8.015), np.float64(8.095), np.float64(5.658), np.float64(3.961))]
+SUMMARY EvoLAR (AR) [(np.float64(6.825), np.float64(6.825), np.float64(6.825), np.float64(4.502), np.float64(3.243)), (np.float64(9.108), np.float64(9.108), np.float64(9.108), np.float64(6.439), np.float64(4.557))]
+SUMMARY AR-RLS [(np.float64(7.179), np.float64(7.179), np.float64(7.179), np.float64(4.69), np.float64(3.383)), (np.float64(9.134), np.float64(9.134), np.float64(9.134), np.float64(6.334), np.float64(4.484))]
+SUMMARY Batch AR [(np.float64(7.187), np.float64(7.187), np.float64(7.187), np.float64(4.687), np.float64(3.381)), (np.float64(9.117), np.float64(9.117), np.float64(9.117), np.float64(6.328), np.float64(4.481))]
+SUMMARY SARIMA [(np.float64(6.541), np.float64(6.541), np.float64(6.541), np.float64(4.095), np.float64(2.979)), (np.float64(10.061), np.float64(10.061), np.float64(10.061), np.float64(6.989), np.float64(4.957))]
+SUMMARY Seasonal naive [(np.float64(9.806), np.float64(9.806), np.float64(9.806), np.float64(6.741), np.float64(4.785)), (np.float64(9.806), np.float64(9.806), np.float64(9.806), np.float64(6.741), np.float64(4.785))]
+SUMMARY Persistence [(np.float64(12.484), np.float64(12.484), np.float64(12.484), np.float64(9.275), np.float64(6.755)), (np.float64(9.806), np.float64(9.806), np.float64(9.806), np.float64(6.741), np.float64(4.785))]
+DM h=1: EvoLAR-X better & significant (Holm 5%): 0 | worse & significant: 0 | raw p<0.05 better: 50 | p range 0.015 0.035 | Holm min 0.761
+  DM vs Batch ARX h=1: p range 0.015 0.036
+  DM EvoLAR(AR) vs AR-RLS h=1: t=-2.13 p=0.034
+  DM EvoLAR(AR) vs Batch AR h=1: t=-2.10 p=0.036
+  DM EvoLAR(AR) vs SARIMA h=1: t=0.89 p=0.375
+DM h=7: EvoLAR-X better & significant (Holm 5%): 0 | worse & significant: 0 | raw p<0.05 better: 0 | p range 0.432 0.69 | Holm min 1.0
+  DM vs Batch ARX h=7: p range 0.45 0.727
+  DM EvoLAR(AR) vs AR-RLS h=7: t=-0.16 p=0.872
+  DM EvoLAR(AR) vs Batch AR h=7: t=-0.06 p=0.955
+  DM EvoLAR(AR) vs SARIMA h=7: t=-2.45 p=0.014
+GAP h=1: wins 50/50 mean -5.87 min -6.27 max -5.02
+  EvoLAR-X < Batch ARX in 50/50; mean gap vs batch -5.91%
+  best gaps [('MATOSINHOS', -6.27), ('VILA_NOVA_DE_GAIA', -6.26), ('PORTO', -6.25), ('POVOA_DE_VARZIM', -6.25), ('VILA_DO_CONDE', -6.24)] worst [('PORTIMÃO', -5.44), ('FARO', -5.29), ('LOULÉ', -5.02)]
+GAP h=7: wins 50/50 mean -1.38 min -1.83 max -0.93
+  EvoLAR-X < Batch ARX in 50/50; mean gap vs batch -1.32%
+  best gaps [('VIANA_DO_CASTELO', -1.83), ('AVEIRO', -1.78), ('OVAR', -1.77), ('SANTA_MARIA_DA_FEIRA', -1.76), ('PORTIMÃO', -1.74)] worst [('AMADORA', -1.04), ('TORRES_VEDRAS', -1.0), ('SINTRA', -0.93)]
+ABL EvoLAR-X (full model) 4.838 7.958 48.0
+ABL Geometric aggregation (original) 5.142 8.05 25.0
+ABL Product aggregation, original scale 5.011 7.95 25.0
+ABL Without relevance weights 4.935 8.02 48.0
+ABL Without redundancy control 4.838 7.958 48.0
+INTERP h=1: rules 48.0 growth 222.0 reused 47.0 distinct_in_test 117.0 effective 25.0 maxshare 5.6% ms 0.89
+INTERP h=7: rules 48.0 growth 222.0 reused 47.0 distinct_in_test 117.0 effective 26.0 maxshare 5.8% ms 0.94
+CRAMER h=1: weekday mean 0.970 [0.970,0.970] season mean 0.532 [0.532,0.532]
+CRAMER h=7: weekday mean 0.970 [0.970,0.970] season mean 0.516 [0.516,0.516]
+RULE 28 2015-02-23 164.0 0.028 5.8 11.99 138.5 $y_t$ (+3.5), DL$_{t+h}$ (-2.6), CDD (-2.2)
+RULE 34 2015-03-01 169.0 0.024 4.9 5.11 134.6 DL$_{t+h}$ (-2.2), Hol$_{t+h}$ (-1.8), T$_{mean}$ (+1.2)
+RULE 33 2015-02-28 139.0 0.026 4.7 6.13 137.4 DL$_{t+h}$ (-2.5), $y_t$ (+1.8), Hol$_{t+h}$ (-1.6)
+RULE 23 2015-02-18 132.0 0.034 4.5 7.74 139.0 $y_t$ (+3.3), Hol$_{t+h}$ (-3.2), Rad (-1.9)
+RULE 32 2015-02-27 146.0 0.028 4.4 5.66 137.4 Hol$_{t+h}$ (-5.4), DL$_{t+h}$ (-2.8), $y_t$ (+2.5)
+RULE 22 2015-02-17 204.0 0.027 4.1 4.97 134.1 Hol$_{t+h}$ (-3.7), $y_t$ (+1.9), DL$_{t+h}$ (-1.3)
+RULE 24 2015-02-19 153.0 0.032 3.8 7.25 137.2 Hol$_{t+h}$ (-5.6), Sun$_{t+h}$ (-2.6), DL$_{t+h}$ (-2.4)
+RULE 27 2015-02-22 95.0 0.026 3.7 8.42 142.5 Sun$_{t+h}$ (-5.3), T$_{mean}$ (+4.9), DL$_{t+h}$ (-4.2)
+TOP8 share 35.9 rules dominant at least once 117 final M 48
+relevance weights [0.82, 0.55, 0.23, 0.14, 0.13, 0.2, 0.48, 0.73, 0.47, 0.18, 0.1, 0.08, 0.15, 0.44]
