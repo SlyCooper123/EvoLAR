@@ -12,6 +12,8 @@ src/
   val_grid.py     hyperparameter selection on the validation period (energy data)
   real_run.py     energy experiment: 50 municipalities x {t+1, t+7}, all models, ablation, rule logs
   analysis.py     every table/figure/number of Section 4.3-4.4 (+ Diebold-Mariano tests)
+  external_baselines.py  runs ePL, ePL+, exTS, Simpl_eTS, eMG and an online MLP with the same inputs
+  analysis_external.py   Diebold-Mariano tests of EvoLAR-X against those baselines (from archived forecasts)
   syn_select.py   hyperparameter selection for the synthetic benchmark (validation seeds 100-104)
   synthetic.py    synthetic benchmark (test seeds 0-9)
   syn_table.py    synthetic results table
@@ -64,3 +66,22 @@ python external_baselines.py ..\data\dataset_meteo_com_consumo.csv.gz ..\results
 ```
 The first command is a quick test on 2 municipalities; the second runs all 50.
 Outputs: `results/external/metrics_external.csv` and `results/external/predictions_external.npz`.
+
+### Statistical tests against the additional baselines
+```
+python src/analysis_external.py results
+```
+Reads only the archived forecasts (`results/real/predictions.npz`, `results/external/`) and writes
+`dm_external_by_city.csv`, `dm_external_summary.csv` and `numbers_external.txt` to `results/external/`.
+For each baseline and horizon it reports the number of municipalities with lower RMSE, the
+municipality-level Diebold-Mariano tests (raw, Holm and Benjamini-Hochberg adjusted), a single
+test on the municipality-averaged loss differential, and the same results without Sintra.
+
+Because all municipalities share the national target, the 50 municipality-level tests are
+strongly dependent and should not be read as 50 independent replications.
+
+Baseline forecasts that were not finite or exceeded 50 in absolute value on the standardized
+scale were replaced by persistence (`external_baselines.py`), so that every model is scored on
+the same origins. This happened only in Sintra: 251 forecasts in total (ePL 40, exTS 105,
+online MLP 106, over both horizons).
+
