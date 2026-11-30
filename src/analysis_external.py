@@ -24,6 +24,10 @@ Notes on interpretation
   with Holm's procedure (family-wise error) and with Benjamini-Hochberg (false discovery rate).
 * As a single summary test per baseline and horizon, the loss differential is first averaged
   over the 50 cities and one Diebold-Mariano test is applied to that averaged series.
+* Those six city-averaged tests per horizon (one per baseline) form a second family of
+  comparisons: their p-values are adjusted with Holm's procedure across the six baselines,
+  separately for each horizon (columns avg_p_holm and avg_p_holm_without_sintra).
+  Nominal and Holm-adjusted significance are both reported.
 * Baseline forecasts that were non-finite or numerically extreme (|z| >= 50 on the standardized
   scale) were replaced by persistence during the run (src/external_baselines.py). Results are
   reported with and without SINTRA, the only city where replacements occurred.
@@ -159,6 +163,12 @@ def main(res):
                 sintra_dm_stat=float(g[g.city == 'SINTRA'].dm_stat.iloc[0]),
                 sintra_p_value=float(g[g.city == 'SINTRA'].p_value.iloc[0])))
     S = pd.DataFrame(summ)
+    # Holm across the six baselines, separately for each horizon (city-averaged tests)
+    S['avg_p_holm'] = np.nan
+    S['avg_p_holm_without_sintra'] = np.nan
+    for h, g in S.groupby('h'):
+        S.loc[g.index, 'avg_p_holm'] = holm(g.avg_p_value.values)
+        S.loc[g.index, 'avg_p_holm_without_sintra'] = holm(g.avg_p_value_without_sintra.values)
 
     out = os.path.join(res, 'external')
     df.to_csv(os.path.join(out, 'dm_external_by_city.csv'), index=False)
@@ -175,7 +185,17 @@ def main(res):
             f"(w/o Sintra {r.mean_rmse_evolar_x_without_sintra:.3f} vs {r.mean_rmse_baseline_without_sintra:.3f}) | "
             f"lower RMSE {r.cities_lower_rmse}/50 | better p<.05 raw {r.better_raw_p05}, Holm {r.better_holm_p05}, BH {r.better_bh_p05} | "
             f"worse raw {r.worse_raw_p05}, Holm {r.worse_holm_p05} | city-avg DM t={r.avg_dm_stat:.2f} p={r.avg_p_value:.2g} "
-            f"(w/o Sintra t={r.avg_dm_stat_without_sintra:.2f} p={r.avg_p_value_without_sintra:.2g}) | replaced {r.replaced_forecasts}")
+            f"Holm(6) p={r.avg_p_holm:.2g} "
+            f"(w/o Sintra t={r.avg_dm_stat_without_sintra:.2f} p={r.avg_p_value_without_sintra:.2g}, "
+            f"Holm(6) p={r.avg_p_holm_without_sintra:.2g}) | replaced {r.replaced_forecasts}")
+    lines.append('')
+    lines.append('City-averaged DM tests, Holm-adjusted across the six baselines within each horizon (alpha = 0.05):')
+    for h in HORIZONS:
+        g = S[S.h == h]
+        nom = ', '.join(g[g.avg_p_value < ALPHA].baseline)
+        cor = ', '.join(g[g.avg_p_holm < ALPHA].baseline)
+        cor_ns = ', '.join(g[g.avg_p_holm_without_sintra < ALPHA].baseline)
+        lines.append(f'h={h} nominal: {nom or "none"} | Holm: {cor or "none"} | Holm w/o Sintra: {cor_ns or "none"}')
     txt = '\n'.join(lines)
     print(txt)
     open(os.path.join(out, 'numbers_external.txt'), 'w').write(txt + '\n')
