@@ -2,15 +2,19 @@ EvoLAR-X vs external baselines (Diebold-Mariano, HLN correction, squared loss)
 Cities share the national target: city counts are descriptive, not independent replications.
 Total replaced baseline forecasts: 251 (ePL: 40, exTS: 105, Online MLP: 106)
 
-h=1 ePL        RMSE 4.838 vs 5.934 (w/o Sintra 4.838 vs 5.143) | lower RMSE 50/50 | better p<.05 raw 50, Holm 0, BH 50 | worse raw 0, Holm 0 | city-avg DM t=-2.23 p=0.026 (w/o Sintra t=-2.30 p=0.022) | replaced 20
-h=1 ePL+       RMSE 4.838 vs 5.625 (w/o Sintra 4.838 vs 5.630) | lower RMSE 50/50 | better p<.05 raw 50, Holm 50, BH 50 | worse raw 0, Holm 0 | city-avg DM t=-5.73 p=1.4e-08 (w/o Sintra t=-5.77 p=1.2e-08) | replaced 0
-h=1 exTS       RMSE 4.838 vs 5.202 (w/o Sintra 4.838 vs 5.100) | lower RMSE 48/50 | better p<.05 raw 25, Holm 1, BH 12 | worse raw 0, Holm 0 | city-avg DM t=-3.01 p=0.0027 (w/o Sintra t=-2.93 p=0.0035) | replaced 51
-h=1 Simpl_eTS  RMSE 4.838 vs 5.140 (w/o Sintra 4.838 vs 5.141) | lower RMSE 50/50 | better p<.05 raw 50, Holm 0, BH 50 | worse raw 0, Holm 0 | city-avg DM t=-2.29 p=0.022 (w/o Sintra t=-2.30 p=0.022) | replaced 0
-h=1 eMG        RMSE 4.838 vs 8.580 (w/o Sintra 4.838 vs 8.568) | lower RMSE 50/50 | better p<.05 raw 50, Holm 50, BH 50 | worse raw 0, Holm 0 | city-avg DM t=-9.61 p=1.1e-20 (w/o Sintra t=-9.58 p=1.5e-20) | replaced 0
-h=1 Online MLP RMSE 4.838 vs 6.209 (w/o Sintra 4.838 vs 5.901) | lower RMSE 50/50 | better p<.05 raw 49, Holm 49, BH 49 | worse raw 0, Holm 0 | city-avg DM t=-2.65 p=0.0083 (w/o Sintra t=-5.09 p=4.6e-07) | replaced 51
-h=7 ePL        RMSE 7.958 vs 8.701 (w/o Sintra 7.958 vs 8.080) | lower RMSE 50/50 | better p<.05 raw 0, Holm 0, BH 0 | worse raw 0, Holm 0 | city-avg DM t=-1.60 p=0.11 (w/o Sintra t=-0.68 p=0.5) | replaced 20
-h=7 ePL+       RMSE 7.958 vs 8.878 (w/o Sintra 7.958 vs 8.884) | lower RMSE 50/50 | better p<.05 raw 46, Holm 25, BH 46 | worse raw 0, Holm 0 | city-avg DM t=-3.11 p=0.0019 (w/o Sintra t=-3.13 p=0.0018) | replaced 0
-h=7 exTS       RMSE 7.958 vs 8.518 (w/o Sintra 7.958 vs 8.484) | lower RMSE 50/50 | better p<.05 raw 19, Holm 0, BH 0 | worse raw 0, Holm 0 | city-avg DM t=-2.32 p=0.021 (w/o Sintra t=-2.17 p=0.03) | replaced 54
-h=7 Simpl_eTS  RMSE 7.958 vs 8.069 (w/o Sintra 7.958 vs 8.070) | lower RMSE 50/50 | better p<.05 raw 0, Holm 0, BH 0 | worse raw 0, Holm 0 | city-avg DM t=-0.62 p=0.54 (w/o Sintra t=-0.62 p=0.53) | replaced 0
-h=7 eMG        RMSE 7.958 vs 10.540 (w/o Sintra 7.958 vs 10.532) | lower RMSE 50/50 | better p<.05 raw 50, Holm 50, BH 50 | worse raw 0, Holm 0 | city-avg DM t=-4.35 p=1.5e-05 (w/o Sintra t=-4.34 p=1.6e-05) | replaced 0
-h=7 Online MLP RMSE 7.958 vs 8.976 (w/o Sintra 7.958 vs 8.788) | lower RMSE 50/50 | better p<.05 raw 48, Holm 0, BH 47 | worse raw 0, Holm 0 | city-avg DM t=-2.53 p=0.012 (w/o Sintra t=-2.48 p=0.013) | replaced 55
+h=1 ePL        RMSE 4.838 vs 5.934 (w/o Sintra 4.838 vs 5.143) | lower RMSE 50/50 | better p<.05 raw 50, Holm 0, BH 50 | worse raw 0, Holm 0 | city-avg DM t=-2.23 p=0.026 Holm(6) p=0.044 (w/o Sintra t=-2.30 p=0.022, Holm(6) p=0.043) | replaced 20
+h=1 ePL+       RMSE 4.838 vs 5.625 (w/o Sintra 4.838 vs 5.630) | lower RMSE 50/50 | better p<.05 raw 50, Holm 50, BH 50 | worse raw 0, Holm 0 | city-avg DM t=-5.73 p=1.4e-08 Holm(6) p=7.2e-08 (w/o Sintra t=-5.77 p=1.2e-08, Holm(6) p=5.9e-08) | replaced 0
+h=1 exTS       RMSE 4.838 vs 5.202 (w/o Sintra 4.838 vs 5.100) | lower RMSE 48/50 | better p<.05 raw 25, Holm 1, BH 12 | worse raw 0, Holm 0 | city-avg DM t=-3.01 p=0.0027 Holm(6) p=0.011 (w/o Sintra t=-2.93 p=0.0035, Holm(6) p=0.01) | replaced 51
+h=1 Simpl_eTS  RMSE 4.838 vs 5.140 (w/o Sintra 4.838 vs 5.141) | lower RMSE 50/50 | better p<.05 raw 50, Holm 0, BH 50 | worse raw 0, Holm 0 | city-avg DM t=-2.29 p=0.022 Holm(6) p=0.044 (w/o Sintra t=-2.30 p=0.022, Holm(6) p=0.043) | replaced 0
+h=1 eMG        RMSE 4.838 vs 8.580 (w/o Sintra 4.838 vs 8.568) | lower RMSE 50/50 | better p<.05 raw 50, Holm 50, BH 50 | worse raw 0, Holm 0 | city-avg DM t=-9.61 p=1.1e-20 Holm(6) p=6.8e-20 (w/o Sintra t=-9.58 p=1.5e-20, Holm(6) p=8.7e-20) | replaced 0
+h=1 Online MLP RMSE 4.838 vs 6.209 (w/o Sintra 4.838 vs 5.901) | lower RMSE 50/50 | better p<.05 raw 49, Holm 49, BH 49 | worse raw 0, Holm 0 | city-avg DM t=-2.65 p=0.0083 Holm(6) p=0.025 (w/o Sintra t=-5.09 p=4.6e-07, Holm(6) p=1.8e-06) | replaced 51
+h=7 ePL        RMSE 7.958 vs 8.701 (w/o Sintra 7.958 vs 8.080) | lower RMSE 50/50 | better p<.05 raw 0, Holm 0, BH 0 | worse raw 0, Holm 0 | city-avg DM t=-1.60 p=0.11 Holm(6) p=0.22 (w/o Sintra t=-0.68 p=0.5, Holm(6) p=0.99) | replaced 20
+h=7 ePL+       RMSE 7.958 vs 8.878 (w/o Sintra 7.958 vs 8.884) | lower RMSE 50/50 | better p<.05 raw 46, Holm 25, BH 46 | worse raw 0, Holm 0 | city-avg DM t=-3.11 p=0.0019 Holm(6) p=0.0096 (w/o Sintra t=-3.13 p=0.0018, Holm(6) p=0.0091) | replaced 0
+h=7 exTS       RMSE 7.958 vs 8.518 (w/o Sintra 7.958 vs 8.484) | lower RMSE 50/50 | better p<.05 raw 19, Holm 0, BH 0 | worse raw 0, Holm 0 | city-avg DM t=-2.32 p=0.021 Holm(6) p=0.062 (w/o Sintra t=-2.17 p=0.03, Holm(6) p=0.091) | replaced 54
+h=7 Simpl_eTS  RMSE 7.958 vs 8.069 (w/o Sintra 7.958 vs 8.070) | lower RMSE 50/50 | better p<.05 raw 0, Holm 0, BH 0 | worse raw 0, Holm 0 | city-avg DM t=-0.62 p=0.54 Holm(6) p=0.54 (w/o Sintra t=-0.62 p=0.53, Holm(6) p=0.99) | replaced 0
+h=7 eMG        RMSE 7.958 vs 10.540 (w/o Sintra 7.958 vs 10.532) | lower RMSE 50/50 | better p<.05 raw 50, Holm 50, BH 50 | worse raw 0, Holm 0 | city-avg DM t=-4.35 p=1.5e-05 Holm(6) p=9.3e-05 (w/o Sintra t=-4.34 p=1.6e-05, Holm(6) p=9.6e-05) | replaced 0
+h=7 Online MLP RMSE 7.958 vs 8.976 (w/o Sintra 7.958 vs 8.788) | lower RMSE 50/50 | better p<.05 raw 48, Holm 0, BH 47 | worse raw 0, Holm 0 | city-avg DM t=-2.53 p=0.012 Holm(6) p=0.046 (w/o Sintra t=-2.48 p=0.013, Holm(6) p=0.054) | replaced 55
+
+City-averaged DM tests, Holm-adjusted across the six baselines within each horizon (alpha = 0.05):
+h=1 nominal: ePL, ePL+, exTS, Simpl_eTS, eMG, Online MLP | Holm: ePL, ePL+, exTS, Simpl_eTS, eMG, Online MLP | Holm w/o Sintra: ePL, ePL+, exTS, Simpl_eTS, eMG, Online MLP
+h=7 nominal: ePL+, exTS, eMG, Online MLP | Holm: ePL+, eMG, Online MLP | Holm w/o Sintra: ePL+, eMG
